@@ -126,3 +126,14 @@ Verify authentication and read/write permissions using a test SFTP client and co
 Source code is covered by [LICENSE](https://github.com/bmartino1/sftp-alpine/blob/main/LICENSE); included Linux packages retain their own licenses. See [third-party license notes](https://github.com/bmartino1/sftp-alpine/blob/main/doc/THIRD-PARTY-LICENSES.md) and [user-management guidance](https://github.com/bmartino1/sftp-alpine/blob/main/doc/USER-MANAGEMENT.md).
 
 For support, use [the Unraid SFTP support thread](https://forums.unraid.net/topic/189050-support-sftp-fail2ban).
+
+
+## Automated GHCR staging images
+
+GitHub Actions rebuilds Linux AMD64 on the 28th of each month at 09:27 UTC, on main pushes, and on manual requests. Both `latest` and `dev` refer to the same tested image. Scheduled and manual builds also publish a monthly snapshot and timestamped GitHub release. Docker Hub (`bmmbmm01/sftp`) remains manually managed.
+
+```bash
+docker pull ghcr.io/bmartino1/sftp-alpine:latest
+```
+
+See [GHCR maintenance](doc/GHCR.md) for deployment, evidence and retention. No personal credentials are stored in GitHub.
