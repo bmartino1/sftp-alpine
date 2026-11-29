@@ -52,11 +52,17 @@ jobs:
           set -euo pipefail
           {
             date -u --iso-8601=seconds
+            CI_PASSWORD="$(openssl rand -hex 24)"
             docker run -d --name sftp-ci --cap-add NET_ADMIN --cap-add NET_RAW \
               -e AUTO_UPDATE=none -e AUTO_UPDATE_INTERVAL_HOURS=0 \
               -e DEFAULT_ADMIN=false -e F2B_REQUIRED=true \
+              -e "SFTP_USERS=ciuser:$CI_PASSWORD:1000:100:upload" \
               sftp-alpine:ci
             for i in $(seq 1 60); do
+              if [[ "$(docker inspect -f '{{.State.Running}}' sftp-ci)" != true ]]; then
+                docker logs sftp-ci
+                exit 1
+              fi
               if docker exec sftp-ci /usr/local/bin/healthcheck.sh; then break; fi
               sleep 2
             done
